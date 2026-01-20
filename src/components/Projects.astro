@@ -1,0 +1,60 @@
+---
+import React from '../components/icons/ReactIcon.astro'
+import Tailwind from '../components/icons/Tailwind.astro';
+import Javascript from '../components/icons/Javascript.astro';
+
+const TAGS = {
+    REACT : {
+        name: "React",
+        class: "bg-blue-600 text-white",
+        icon: React,
+    },
+    TAILWIND: {
+        name: "Tailwind",
+        class: "bg-[#003159] text-white",
+        icon: Tailwind,
+    },
+    JAVASCRIPT: {
+        name: "JavaScript",
+        class: "bg-yellow-400 text-black",
+        icon: Javascript,
+    }
+}
+const projects = [
+  {
+    title: "Habit Tracker",
+    description: "A web application to track daily habits and routines.",
+    link: "https://trackertask.vercel.app/",
+    github: "https://github.com/JuanMa2102/habit-tracker-a9",
+    image: "projects/habit-tracker.webp",
+    tags : [
+        TAGS.REACT,
+        TAGS.TAILWIND,
+        TAGS.JAVASCRIPT,
+    ]
+  },
+];  
+---
+{
+    projects.map( ({image,title, description, tags}) => (
+        <article>   
+            <h3 class="text-2xl font-semibold text-yellow-200 mb-2">{title}</h3>
+            <p class="text-lg mb-4 text-pretty">{description}</p>
+            <ul class="flex gap-x-2 flex-row my-2">
+                {
+                    tags.map( tag => (
+                        <li class={` flex gap-x-2 rounded-full text-xs ${tag.class} py-1 px-2`}>
+                            <tag.icon class="size-4" />
+                            {tag.name}
+                        </li>
+                    ))
+                }
+            </ul>
+            <img 
+                class="rounded shadow-2xl white/10"
+                src={image} 
+                alt="" 
+            />
+        </article>
+    ))
+}

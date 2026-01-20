@@ -1,0 +1,34 @@
+---
+import ExperienceItem from "./ExperienceItem.astro"
+const experiences = [
+    {
+        date: "2023 - Actualidad",
+        title: "Desarrollador Full Stack",
+        description: "Desarrollo de aplicaciones web con tecnologias web modernas",
+        link: "#"
+    },
+    {
+        date: "2021 - 2023",
+        title: "Desarrollador Frontend",
+        description: "Creación de interfaces de usuario atractivas y funcionales",
+        link: "#"
+    },
+    {
+        date: "2019 - 2021",
+        title: "Desarrollador Junior",
+        description: "Soporte en el desarrollo y mantenimiento de aplicaciones web",
+        link: "#"
+    }
+];
+---
+
+<ol class="relative border-s border-gray-200 dark:border-gray-700 ml-3">                  
+    {
+        experiences.map((experience) => (
+            <li class="mb-10 ms-4">
+            <ExperienceItem {...experience} />
+            </li>
+        ))
+    }
+</ol>
+
